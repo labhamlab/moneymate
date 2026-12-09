@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyMate | Personal Finance</title>
+<style>
+:root {
+  --bg:#081b16;
+  --panel:#102820;
+  --panel2:#16352a;
+  --green:#b7ef85;
+  --gold:#d8bd78;
+  --muted:#91a99c;
+  --white:#f4f7f1;
+  --border:#244437;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:235px;padding:28px 18px;border-right:1px solid var(--border);
+  background:#0b211a;display:flex;flex-direction:column;
+}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1px;margin-bottom:45px}
+.brand span{color:var(--green)}
+.nav{padding:13px 14px;margin-bottom:9px;border-radius:10px;color:var(--muted)}
+.nav.active{background:var(--panel2);color:var(--green)}
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:20px;color:var(--muted)}
+main{flex:1;padding:34px 5%;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700}
+h1{font-size:30px;margin:9px 0}
+.subtitle{color:var(--muted);font-size:14px}
+.month{background:var(--panel);border:1px solid var(--border);color:white;padding:11px;border-radius:9px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:30px 0}
+.card,.section{
+  background:linear-gradient(145deg,var(--panel),#0e241d);
+  border:1px solid var(--border);border-radius:17px;padding:23px;
+}
+.card small{color:var(--muted)}
+.amount{font-size:27px;font-weight:750;margin-top:13px;letter-spacing:-1px}
+.green{color:var(--green)}
+.gold{color:var(--gold)}
+.content{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.section h2{font-size:17px;margin:0 0 22px}
+label{display:block;font-size:12px;color:var(--muted);margin:15px 0 7px}
+input,select{
+  width:100%;padding:13px;background:#091e17;border:1px solid var(--border);
+  border-radius:9px;color:white;outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+.primary{
+  border:0;background:var(--green);color:#10251b;font-weight:800;
+  padding:13px 18px;border-radius:9px;width:100%;margin-top:19px;
+}
+.primary:hover{filter:brightness(1.08)}
+.transactions{display:flex;flex-direction:column;gap:0}
+.transaction{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 0;border-bottom:1px solid var(--border);gap:12px;
+}
+.transaction:last-child{border:0}
+.item-name{font-weight:650;font-size:14px}
+.item-category{font-size:11px;color:var(--muted);margin-top:5px}
+.item-amount{font-weight:700}
+.delete{background:none;border:0;color:#d58d82;margin-left:9px}
+.empty{color:var(--muted);font-size:13px;padding:20px 0}
+.progress{height:8px;background:#244437;border-radius:20px;margin-top:15px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0%}
+.footer{color:var(--muted);font-size:11px;margin-top:30px;text-align:center}
+.welcome{
+  position:fixed;inset:0;background:#081b16;z-index:5;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.welcome-box{width:100%;max-width:430px;background:var(--panel);padding:32px;border:1px solid var(--border);border-radius:20px}
+.welcome-box h1{font-size:32px}
+.hidden{display:none!important}
+@media(max-width:800px){
+  .sidebar{width:65px;padding:20px 8px}
+  .brand{font-size:0;text-align:center}
+  .brand span{font-size:20px}
+  .nav{font-size:0;text-align:center;padding:14px 2px}
+  .profile{font-size:10px;overflow-wrap:anywhere}
+  main{padding:25px 15px}
+  .cards{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr}
+  h1{font-size:23px}
+  .amount{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<div class="welcome" id="welcome">
+  <div class="welcome-box">
+    <div class="brand">Money<span>Mate.</span></div>
+    <div class="eyebrow">YOUR FINANCIAL JOURNEY STARTS HERE</div>
+    <h1>Take control of your money.</h1>
+    <p class="subtitle">A clearer picture of your income, spending and savings.</p>
+    <label>Your name</label>
+    <input id="userName" placeholder="Enter your name">
+    <label>Monthly income (₹)</label>
+    <input id="userIncome" type="number" min="0" placeholder="50000">
+    <button class="primary" onclick="startApp()">Create my dashboard →</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Money<span>Mate.</span></div>
+    <div class="nav active">◈ &nbsp; Overview</div>
+    <div class="nav">↗ &nbsp; Transactions</div>
+    <div class="nav">▤ &nbsp; Monthly report</div>
+    <div class="profile">PERSONAL ACCOUNT<br><strong id="sideName">Guest</strong></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <div class="eyebrow">YOUR MONEY, YOUR CONTROL</div>
+        <h1 id="greeting">Welcome back!</h1>
+        <div class="subtitle">Here is your financial overview.</div>
+      </div>
+      <select class="month" id="monthSelect" onchange="render()"></select>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <small>MONTHLY INCOME</small>
+        <div class="amount" id="income">₹0</div>
+      </div>
+      <div class="card">
+        <small>TOTAL EXPENSES</small>
+        <div class="amount gold" id="expenses">₹0</div>
+      </div>
+      <div class="card">
+        <small>AVAILABLE SAVINGS</small>
+        <div class="amount green" id="savings">₹0</div>
+        <div class="progress"><div id="savingBar"></div></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="section">
+        <h2>＋ Add an expense</h2>
+        <form id="expenseForm">
+          <label>Expense name</label>
+          <input id="expenseName" required placeholder="e.g. Groceries">
+          <label>Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="1" required placeholder="e.g. 850">
+          <label>Category</label>
+          <select id="expenseCategory">
+            <option>Food</option><option>Shopping</option>
+            <option>Transport</option><option>Bills</option>
+            <option>Entertainment</option><option>Health</option>
+            <option>Other</option>
+          </select>
+          <label>Date</label>
+          <input id="expenseDate" type="date" required>
+          <button class="primary" type="submit">Add transaction +</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Recent transactions</h2>
+        <div class="transactions" id="transactions">
+          <div class="empty">Your transactions will appear here.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">MONEYMATE · MADE FOR BETTER MONEY HABITS · ALL AMOUNTS IN INR (₹)</div>
+  </main>
+</div>
+
+<script>
+const money = value => new Intl.NumberFormat('en-IN',{
+  style:'currency',currency:'INR',maximumFractionDigits:0
+}).format(value);
+
+let data = JSON.parse(localStorage.getItem('moneymate') || 'null');
+
+function save(){
+  localStorage.setItem('moneymate',JSON.stringify(data));
+}
+
+function startApp(){
+  const name=document.getElementById('userName').value.trim();
+  const income=Number(document.getElementById('userIncome').value);
+  if(!name || income<=0){alert('Please enter your name and a valid income.');return;}
+  data={name,income,expenses:[]};
+  save();
+  document.getElementById('welcome').classList.add('hidden');
+  render();
+}
+
+function render(){
+  if(!data)return;
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('greeting').textContent='Welcome back, '+data.name+'!';
+  document.getElementById('sideName').textContent=data.name;
+  const month=document.getElementById('monthSelect');
+  if(!month.options.length){
+    const now=new Date();
+    for(let i=0;i<12;i++){
+      const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+      const value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      month.add(new Option(d.toLocaleString('en-IN',{month:'long',year:'numeric'}),value));
+    }
+  }
+  const selected=month.value || new Date().toISOString().slice(0,7);
+  month.value=selected;
+  const entries=data.expenses.filter(e=>e.date.startsWith(selected));
+  const total=entries.reduce((s,e)=>s+e.amount,0);
+  const savings=data.income-total;
+  document.getElementById('income').textContent=money(data.income);
+  document.getElementById('expenses').textContent=money(total);
+  document.getElementById('savings').textContent=money(savings);
+  document.getElementById('savingBar').style.width=Math.max(0,Math.min(100,data.income>0?savings/data.income*100:0))+'%';
+  const list=document.getElementById('transactions');
+  list.innerHTML='';
+  if(!entries.length){
+    list.innerHTML='<div class="empty">No expenses this month. Add your first transaction!</div>';
+  }
+  entries.slice().reverse().forEach(e=>{
+    const row=document.createElement('div');
+    row.className='transaction';
+    const details=document.createElement('div');
+    const title=document.createElement('div');
+    title.className='item-name';
+    title.textContent=e.name;
+    const category=document.createElement('div');
+    category.className='item-category';
+    category.textContent=e.category+' · '+e.date;
+    details.append(title,category);
+    const right=document.createElement('div');
+    right.className='item-amount';
+    right.textContent='−'+money(e.amount);
+    const del=document.createElement('button');
+    del.className='delete';
+    del.textContent='✕';
+    del.title='Delete expense';
+    del.onclick=()=>removeExpense(e.id);
+    right.append(del);
+    row.append(details,right);
+    list.append(row);
+  });
+}
+
+function removeExpense(id){
+  if(!confirm('Delete this expense?'))return;
+  data.expenses=data.expenses.filter(e=>e.id!==id);
+  save();render();
+}
+
+document.getElementById('expenseForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!data)return;
+  data.expenses.push({
+    id:Date.now(),
+    name:document.getElementById('expenseName').value.trim(),
+    amount:Number(document.getElementById('expenseAmount').value),
+    category:document.getElementById('expenseCategory').value,
+    date:document.getElementById('expenseDate').value
+  });
+  save();
+  e.target.reset();
+  document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
+  render();
+});
+
+document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
+
+if(data)render();
+</script>
+</body>
+</html>
