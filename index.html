@@ -98,22 +98,26 @@ input:focus,select:focus{border-color:var(--green)}
 </head>
 <body>
 
-<div class="welcome" id="welcome">
-  <div class="welcome-box">
-    <div class="brand">Money<span>Mate.</span></div>
-    <div class="eyebrow">YOUR FINANCIAL JOURNEY STARTS HERE</div>
-    <h1>Take control of your money.</h1>
-    <p class="subtitle">A clearer picture of your income, spending and savings.</p>
-    <button type="button" class="primary" id="googleLogin" style="margin-bottom:15px;margin-top:0">
+
+<div class="brand">Money<span>Mate.</span></div>
+<div class="eyebrow">YOUR FINANCIAL JOURNEY STARTS HERE</div>
+<h1>Take control of your money.</h1>
+<p class="subtitle">A clearer picture of your income, spending and savings.</p>
+
+<button type="button" class="primary" id="googleLogin">
   Continue with Google
 </button>
-    <label>Your name</label>
-    <input id="userName" placeholder="Enter your name">
-    <label>Monthly income (₹)</label>
-    <input id="userIncome" type="number" min="0" placeholder="50000">
-    <button class="primary" onclick="startApp()">Create my dashboard →</button>
-  </div>
+
+<div id="incomeSetup" class="hidden">
+  <p class="subtitle">Welcome! Your Google account is connected.</p>
+  <label>Monthly income (₹)</label>
+  <input id="userIncome" type="number" min="1" placeholder="50000">
+  <button class="primary" onclick="startApp()">
+    Create my dashboard →
+  </button>
 </div>
+
+<input type="hidden" id="userName">
 
 <div class="app">
   <aside class="sidebar">
