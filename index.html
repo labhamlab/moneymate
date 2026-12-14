@@ -312,12 +312,6 @@ document.getElementById('expenseForm').addEventListener('submit', async e=>{
   render();
 });
 
-  save();
-  e.target.reset();
-  document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
-  render();
-});
-
 document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
 
 if(data)render();
