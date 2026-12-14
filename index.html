@@ -104,6 +104,9 @@ input:focus,select:focus{border-color:var(--green)}
     <div class="eyebrow">YOUR FINANCIAL JOURNEY STARTS HERE</div>
     <h1>Take control of your money.</h1>
     <p class="subtitle">A clearer picture of your income, spending and savings.</p>
+    <button type="button" class="primary" id="googleLogin" style="margin-bottom:15px;margin-top:0">
+  Continue with Google
+</button>
     <label>Your name</label>
     <input id="userName" placeholder="Enter your name">
     <label>Monthly income (₹)</label>
@@ -315,6 +318,41 @@ document.getElementById('expenseForm').addEventListener('submit', async e=>{
 document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
 
 if(data)render();
+</script>
+  
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAja9mYSutXOVhKTNyVG2HKhecjce8NfA0",
+    authDomain: "money-mate-f743e.firebaseapp.com",
+    projectId: "money-mate-f743e",
+    storageBucket: "money-mate-f743e.firebasestorage.app",
+    messagingSenderId: "36187587010",
+    appId: "1:36187587010:web:9074d5ab1de4e778db565b",
+    measurementId: "G-H09H8KYN9V"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  document.getElementById("googleLogin").addEventListener("click", async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      document.getElementById("userName").value =
+        result.user.displayName || "";
+      alert("Google login successful!");
+    } catch (error) {
+      console.error(error);
+      alert("Google login failed: " + error.message);
+    }
+  });
 </script>
 </body>
 </html>
