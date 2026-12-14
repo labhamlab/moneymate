@@ -260,16 +260,59 @@ function removeExpense(id){
   save();render();
 }
 
-document.getElementById('expenseForm').addEventListener('submit',e=>{
+
+document.getElementById('expenseForm').addEventListener('submit', async e=>{
   e.preventDefault();
   if(!data)return;
-  data.expenses.push({
-    id:Date.now(),
-    name:document.getElementById('expenseName').value.trim(),
-    amount:Number(document.getElementById('expenseAmount').value),
-    category:document.getElementById('expenseCategory').value,
-    date:document.getElementById('expenseDate').value
-  });
+
+  const newExpense = {
+    id: Date.now(),
+    name: document.getElementById('expenseName').value.trim(),
+    amount: Number(document.getElementById('expenseAmount').value),
+    category: document.getElementById('expenseCategory').value,
+    date: document.getElementById('expenseDate').value
+  };
+
+  data.expenses.push(newExpense);
+  save();
+
+  try {
+    const response = await fetch(
+      'https://deeptrivedi.app.n8n.cloud/webhook-test/61d2258d-f9e1-4177-be78-3a33dc131795',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: data.name,
+          Income: data.income,
+          Expenses: data.expenses.map(item => ({
+            item: item.name,
+            amount: item.amount,
+            category: item.category,
+            date: item.date
+          }))
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Webhook request failed');
+    }
+
+    alert('Expense saved and sent to n8n!');
+  } catch (error) {
+    alert('Expense saved on website, but n8n connection failed.');
+    console.error(error);
+  }
+
+  e.target.reset();
+  document.getElementById('expenseDate').value =
+    new Date().toISOString().slice(0,10);
+  render();
+});
+
   save();
   e.target.reset();
   document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
